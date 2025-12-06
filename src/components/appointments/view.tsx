@@ -161,7 +161,7 @@ export default function ViewAppointments({ todayOnly }: ViewAppointmentsProps) {
           onClick={() => navigate("/appointments")}
           className="flex items-center text-blue-600 hover:text-blue-800 mb-4"
         >
-          <ArrowLeft className="w-5 h-5 mr-2" /> Back to Appointments
+          <ArrowLeft className="w-5 h-5 mr-2" /> Back to Appointments Dashboard
         </button>
 
         {noRecordFound ? (

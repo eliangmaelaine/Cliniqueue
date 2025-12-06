@@ -27,6 +27,7 @@ export default function CreateAppointment() {
 
   const navigate = useNavigate();
 
+  //Date validation helpers
   const today = new Date();
   const todayStr = today.toISOString().split("T")[0];
   const getCurrentTimeString = () => new Date().toTimeString().slice(0, 5);
@@ -71,6 +72,7 @@ export default function CreateAppointment() {
 
     setIsLoading(true);
 
+    //Call API to schedule appointment
     try {
       await ScheduleAppointment(payload);
       setIsLoading(false);
@@ -88,6 +90,7 @@ export default function CreateAppointment() {
     navigate("/appointments");
   };
 
+  //Age calculation based on DOB
   const calculateAge = (dobStr: string) => {
     if (!dobStr) return "";
     const today = new Date();
@@ -312,11 +315,11 @@ export default function CreateAppointment() {
             ></textarea>
           </div>
 
-          <div className="col-span-1 md:col-span-2 flex justify-end gap-4 mt-6">
+          <div className="col-span-1 md:col-span-2 flex justify-end gap-4 mt-2">
             <button
               type="button"
               onClick={handleCancel}
-              className="w-48 px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+              className="w-48 px-6 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
             >
               Cancel
             </button>

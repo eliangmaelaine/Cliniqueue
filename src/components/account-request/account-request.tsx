@@ -20,6 +20,7 @@ export default function RequestAccount() {
     bodyText: ""
   });
 
+  //Email validation regex
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const validateEmail = (value: string) => {
@@ -48,6 +49,7 @@ export default function RequestAccount() {
 
     setIsLoading(true);
 
+    // API request - sends email to backend and stops loading after response
     try {
       const response = await RequestInternalAccess({ email });
       setIsLoading(false);
